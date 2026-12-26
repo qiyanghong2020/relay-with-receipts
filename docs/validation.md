@@ -2,7 +2,19 @@
 
 The [exercise](../examples/verification.json) uses synthetic data and one deliberately misleading memo. It tests a review workflow. A single example cannot establish that a team outperforms a single model or saves money.
 
-## Live handoff on macOS
+## Three-client run on macOS
+
+A fresh run used all three clients below. The IDs are the first 12 characters of each output SHA-256. Times exclude operator review and login.
+
+| Stage | Client and requested model | Seconds | Receipt |
+|---|---|---:|---|
+| Draft | Codex, gpt-6.1-terra | 50 | a5a8ee51f286 |
+| Audit | Claude Code, locally routed Sonnet alias | 32 | 2d568ffb24f3 |
+| Final | Antigravity CLI 1.6.4, gemini-4-neon-medium | 23 | 56b3f7accedc |
+
+The audit corrected the memo's denominator. Gemini returned enrollment 60/80 (75%), completion among enrolled participants 45/60 (75%) and completion among invitees 45/80 (56.25%). It correctly declined to infer effectiveness. Its wording about no comparison group should be read as **none reported in the input**. The replay verified all three accepted outputs and all three downstream input links. This checks handoff integrity, not which provider served a routed model.
+
+## Earlier two-client run on macOS
 
 | Stage | Client | Observed result | Time |
 |---|---|---|---|
@@ -17,7 +29,7 @@ All three delivered outputs were reviewed. The [replay check](../examples/check_
 
 ## Gemini CLI coverage
 
-The installed Google Gemini CLI 0.74.1 reached a local loopback test service with a synthetic task and returned the expected fixture text via the adapter. A live request lacked authentication (exit 41). No Google-hosted inference is claimed. The live exercise above used Codex for the final stage.
+The installed Google Gemini CLI 0.74.1 reached a local loopback test service with a synthetic task and returned the expected fixture text via the adapter. After an initial unauthenticated request (exit 41), the legacy CLI explicitly declined individual Code Assist access. The successful live Gemini inference above used the separate Antigravity CLI adapter. Live enterprise access through the legacy Gemini CLI remains untested.
 
 ## Reproduce
 

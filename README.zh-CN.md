@@ -1,6 +1,6 @@
 # Relay with Receipts
 
-**v0.2 命令行适配器** · [使用 Codex、Claude Code 和 Gemini CLI](docs/cli.md#中文操作) · [实测结果和限制](docs/validation.md)
+**v0.2 命令行适配器** · [使用 Codex、Claude Code、Antigravity 和 Gemini CLI](docs/cli.md#中文操作) · [实测结果和限制](docs/validation.md)
 
 [English](README.md) · [示例任务](examples/brief.json) · [MIT](LICENSE)
 
@@ -73,4 +73,4 @@ RELAY_MODEL=model-b python3 "$R/relay.py" run audit --worker model-b -- python3 
 
 ## 适用边界
 
-每个目录导入一次计划。已确认的任务在该计划里定版，修改方案可另建目录。当前版本专注于文本交接，代码合并、浏览器控制和外部提交仍由原有工具负责。可运行 `python3 -B -m unittest discover -s tests -v` 验证本地行为。Codex 与本地路由的 Claude Code 已实测交接，Gemini CLI 已接本地模拟服务验证。尚未测得成本节省。
+每个目录导入一次计划。已确认的任务在该计划里定版，修改方案可另建目录。当前版本专注于文本交接，代码合并、浏览器控制和外部提交仍由原有工具负责。可运行 `python3 -B -m unittest discover -s tests -v` 验证本地行为。Codex、本地路由的 Claude Code 和 Antigravity CLI 上的 Gemini Neon 已完成真实三方交接。旧 Gemini CLI 仅通过本地模拟服务验证。尚未测得成本节省。

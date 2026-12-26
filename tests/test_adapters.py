@@ -16,6 +16,11 @@ name = Path(sys.argv[0]).name
 args = sys.argv[1:]
 assert args[args.index("--model")+1] == "mock-model"
 prompt = sys.stdin.read()
+if name == "agy":
+    assert "--input-format" in args and "-p" not in args
+    event = json.loads(prompt)
+    assert event["event"] == "user"
+    prompt = event["message"]["content"]
 assert "café" in prompt and "source text" in prompt and "change it" in prompt
 case = os.environ["CASE"]
 if case == "exit":
@@ -27,6 +32,10 @@ if name == "codex":
     print("diagnostic noise")
     if case != "bad":
         Path(args[args.index("--output-last-message")+1]).write_text("codex answer")
+elif name == "agy":
+    print(json.dumps({"event":"step_update","text_delta":"partial"}))
+    print(json.dumps({"event":"result","result":{"status":"ERROR" if case=="bad" else "SUCCESS",
+                                                  "response":"agy answer"}}))
 elif name == "claude":
     assert args[args.index("--tools")+1] == "" and "--no-session-persistence" in args
     print(json.dumps(dict(type="result", subtype="success", is_error=case=="bad",
@@ -51,14 +60,14 @@ class Adapters(unittest.TestCase):
                                   timeout=12)
 
     def test_only_final_output(self):
-        for name in ("codex", "claude", "gemini"):
+        for name in ("codex", "claude", "gemini", "agy"):
             with self.subTest(provider=name):
                 p = self.run_one(name, "ok")
                 self.assertEqual(p.returncode, 0, p.stderr)
                 self.assertEqual(p.stdout, name + " answer")
 
     def test_missing_or_failed_result(self):
-        for name in ("codex", "claude", "gemini"):
+        for name in ("codex", "claude", "gemini", "agy"):
             for case in ("bad", "exit"):
                 with self.subTest(provider=name, case=case):
                     p = self.run_one(name, case)

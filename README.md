@@ -1,6 +1,6 @@
 # Relay with Receipts
 
-**v0.2 CLI adapters** · [Run Codex, Claude Code and Gemini CLI](docs/cli.md) · [Live test and limitations](docs/validation.md)
+**v0.2 CLI adapters** · [Run Codex, Claude Code, Antigravity and Gemini CLI](docs/cli.md) · [Live test and limitations](docs/validation.md)
 
 [简体中文](README.zh-CN.md) · [Start with a sample plan](examples/brief.json) · [MIT](LICENSE)
 
