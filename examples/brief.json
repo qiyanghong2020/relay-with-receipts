@@ -1,0 +1,4 @@
+[
+  {"id":"draft","role":"writer","prompt":"Write two sentences for the release notes. A report export now preserves the original column order. Do not invent metrics."},
+  {"id":"audit","role":"reviewer","needs":["draft"],"prompt":"Inspect the draft for unsupported numbers and claims. Respond with a verdict and your reasons."}
+]

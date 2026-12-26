@@ -1,0 +1,5 @@
+[
+  {"id":"extract","role":"reader","prompt":"Synthetic study: 12 of 20 invited people enrolled. Extract the numerator, denominator and endpoint."},
+  {"id":"limitations","role":"critic","prompt":"Synthetic study: 12 of 20 invited people enrolled. Identify which claims about effectiveness cannot be inferred."},
+  {"id":"synthesis","role":"editor","needs":["extract","limitations"],"prompt":"Write a short evidence summary. Keep enrollment separate from effectiveness."}
+]
