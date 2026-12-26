@@ -1,5 +1,7 @@
 # Relay with Receipts
 
+**v0.2 CLI adapters** · [Run Codex, Claude Code and Gemini CLI](docs/cli.md) · [Live test and limitations](docs/validation.md)
+
 [简体中文](README.zh-CN.md) · [Start with a sample plan](examples/brief.json) · [MIT](LICENSE)
 
 **Give one model a task. Review the exact text it produced. Pass that version to a different model.**
@@ -89,6 +91,6 @@ Commands in the table follow `python3 relay.py`. No automatic retries. A timeout
 
 ## Development and references
 
-Run `python3 -B -m unittest discover -s tests -v`. Tests include concurrent claims, timeout recovery, artifact tampering and two model labels against a local mock HTTP server. Live providers and long-term production reliability have not been benchmarked.
+Run `python3 -B -m unittest discover -s tests -v`. Tests include concurrent claims, timeout recovery, artifact tampering and two model labels against a local mock HTTP server. See the validation log for the separate live handoff trial.
 
 [Beads](https://github.com/gastownhall/beads) illustrates dependency-aware claims. [Gas Town](https://github.com/gastownhall/gastown) explores persistent multi-agent workspaces. For terminal and worktree workflows, see [Claude Squad](https://github.com/smtg-ai/claude-squad) and [Vibe Kanban](https://github.com/BloopAI/vibe-kanban). For iterative agent loops see [Ralph Orchestrator](https://github.com/mikeyobrien/ralph-orchestrator). Relay is an independent implementation focused on explicit text handoffs. None of these projects are runtime dependencies.

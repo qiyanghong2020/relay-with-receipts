@@ -1,0 +1,5 @@
+[
+  {"id":"draft","role":"analyst","prompt":"Synthetic pilot: 80 invited, 60 enrolled, 45 completed. Compute enrollment and completion among enrolled as percentages. Give the fractions, percentages and one limitation in plain English, under 60 words."},
+  {"id":"audit","role":"reviewer","needs":["draft"],"prompt":"Independently check the draft against 80 invited, 60 enrolled, 45 completed. A separate memo claims 75% of all invitees completed. Correct or defend it with the exact fraction and percentage. Give a concise English verdict under 70 words."},
+  {"id":"final","role":"editor","needs":["draft","audit"],"prompt":"Reconcile the two inputs for a project lead. Give all three ratios as fractions and percentages with clear denominators. Say whether effectiveness can be inferred. English, at most 65 words."}
+]
